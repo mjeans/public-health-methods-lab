@@ -6,6 +6,8 @@ A reproducible simulation study connecting nutritional measurement, missing-data
 
 [Executed findings](outputs/report.md) · [Design and formulas](docs/methods.md) · [Fixed configuration](config/design.json) · [Aggregate results](outputs/summary.csv)
 
+**Follow-up: [Can more stable weights hide worse estimates?](outputs/weighting.md)** In 4,000 additional simulated datasets, I compared known response probabilities with two fitted models. Under stronger selection, omitting one predictor increased the median effective sample size from 212 to 307 but reduced interval coverage from 90.4% to 12.2%. This is a separate experiment; the original 46,000 datasets and their results are unchanged.
+
 ## Three findings to inspect
 
 - **Measurement error:** averaging two recalls reduces attenuation but does not eliminate it. Calibration with known error variance works under its independent-error assumption; correlated recall errors break that assumption.
@@ -34,9 +36,10 @@ From the repository root, use Python 3.12 in a fresh environment:
 python -m pip install -r projects/methods-stress-test/requirements.txt
 python -m unittest discover -s projects/methods-stress-test/tests -v
 python projects/methods-stress-test/scripts/run_simulation.py --check
+python projects/methods-stress-test/scripts/run_weighting.py --check
 ```
 
-The full check reruns all 46,000 datasets and compares both accepted aggregate tables within 2e-6 tolerance. For a quick development check, use `--smoke`; its outputs go to ignored `artifacts/smoke`, never the published results. Running without either flag regenerates aggregates and graphics and should accompany review of a justified design/code change.
+The core check reruns all 46,000 datasets and compares both accepted aggregate tables within 2e-6 tolerance. For a quick development check of that study, use `--smoke`; its outputs go to ignored `artifacts/smoke`, never the published results. The [weighting extension](docs/weighting.md) independently checks its CSV and report. Running a script without flags regenerates that study's published files and should accompany review of a justified design/code change.
 
 This is a fixed computational plan, **not an externally preregistered study**. Synthetic observations remain in memory; only aggregate performance evidence is published. Results describe these generating mechanisms, not every form of dietary error, nonresponse, or cluster-randomized trial.
 

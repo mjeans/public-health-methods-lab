@@ -1,5 +1,11 @@
 # Design and methods
 
+## Import check: a zero is an observation
+
+The [survey replication](https://github.com/mjeans/nhanes-nutrition-survey-analysis/blob/main/CHANGELOG.md) identified a pandas XPORT issue affecting signed zeros. The [input reader](../src/nutrition_ml/data.py) restores only the two exact numeric artifacts (±2⁻²⁶⁰) in the selected numeric fields of the checksum-verified files. A zero income ratio remains observed. A zero survey weight is ineligible. Missing values and neighboring small numbers remain distinct; see the [boundary test](../tests/test_xpt.py).
+
+After this change, the two cohorts still contained 3,999 development and 3,947 held-out participants. Repeating the original training and evaluation pipeline reproduced all ten aggregate tables and both feature-set selections within the [existing reference checks](../scripts/verify_outputs.py). No decision rule was retuned against the held-out cycle.
+
 ## The question and the comparison
 
 Does adding two-day dietary information improve out-of-sample prediction of measured HbA1c beyond age, recorded sex, family income-to-poverty ratio, BMI, and waist circumference? This is a cross-sectional predictive comparison. It is not a dietary intervention estimate, prospective diabetes-risk model, or clinical screening validation.

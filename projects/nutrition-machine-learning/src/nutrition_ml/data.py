@@ -62,6 +62,15 @@ def join_sources(frames):
     return result
 
 
+def read_numeric_xpt(path: Path, columns):
+    """Read selected CDC numeric fields, preserving missingness and true zeros."""
+    frame = pd.read_sas(path, format="xport")[columns].copy()
+    # Some pandas XPORT readers decode signed zeros as +/-2**-260
+    # (pandas-dev/pandas#70523). Never threshold other small observations.
+    artifact = 2.0 ** -260
+    return frame.mask(frame.isin([artifact, -artifact]), 0.0)
+
+
 def build_cohort(root: Path, cycle: str):
     suffix = CYCLES[cycle][1]
     fields = {
@@ -69,7 +78,7 @@ def build_cohort(root: Path, cycle: str):
         "DR1TOT": ["SEQN", "WTDR2D", "DR1DRSTZ"] + [f"DR1T{x}" for x in NUTRIENTS.values()],
         "DR2TOT": ["SEQN", "DR2DRSTZ"] + [f"DR2T{x}" for x in NUTRIENTS.values()],
         "BMX": ["SEQN", "BMXBMI", "BMXWAIST"], "GHB": ["SEQN", "LBXGH"], "DIQ": ["SEQN", "DIQ010"]}
-    frames = [pd.read_sas(root / f"data/raw/{component}_{suffix}.XPT", format="xport")[cols]
+    frames = [read_numeric_xpt(root / f"data/raw/{component}_{suffix}.XPT", cols)
               for component, cols in fields.items()]
     return derive_cohort(join_sources(frames), cycle)
 

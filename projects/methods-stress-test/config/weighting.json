@@ -1,0 +1,9 @@
+{
+  "seed": 20261214,
+  "replicates": 2000,
+  "n": 800,
+  "scenarios": [
+    {"id": 400, "name": "Moderate selection", "log_odds": [0.2, -0.8, -0.6]},
+    {"id": 401, "name": "Stronger selection", "log_odds": [0.2, -1.44, -1.08]}
+  ]
+}
