@@ -9,6 +9,8 @@ A reproducible portfolio of nutrition, epidemiology, biostatistics, and machine-
 
 ## Featured: nutrition and machine learning
 
+**Can less extreme weights make an estimate worse?** In a [separate weighting experiment](projects/methods-stress-test/outputs/weighting.md) with 4,000 synthetic datasets, leaving out a predictor made the weights look more stable. Under stronger selection, coverage of nominal 95% intervals fell from 90.4% to 12.2%. [See how the uncertainty was calculated](projects/methods-stress-test/docs/weighting.md).
+
 **New research companions:** [When Methods Fail: 46,000 simulated datasets](projects/methods-stress-test) · [Nutrition ML research brief (PDF)](projects/nutrition-machine-learning/output/pdf/nutrition-ml-research-brief.pdf) · [Published research to inspectable methods](docs/tx-sprouts-research-companion.md).
 
 **Do dietary summaries improve prediction of measured HbA1c in a separate NHANES survey cycle?**

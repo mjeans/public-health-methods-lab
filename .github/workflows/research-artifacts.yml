@@ -37,6 +37,8 @@ jobs:
         run: python -m unittest discover -s projects/methods-stress-test/tests -v
       - name: Reproduce all 46,000 synthetic datasets
         run: python projects/methods-stress-test/scripts/run_simulation.py --check
+      - name: Verify the separate 4,000-sample response-weighting experiment
+        run: python projects/methods-stress-test/scripts/run_weighting.py --check
       - name: Build the brief from frozen aggregate evidence
         run: python scripts/build_nutrition_brief.py
       - name: Validate the brief, figures, provenance, and citation metadata
